@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769aa"><title>myBluenest</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main class="wrap">
+  <h1>myBluenest</h1>
+  <section id="authView" class="auth">
+    <div class="tabs">
+      <button class="tab active" type="button" data-tab="user">User</button>
+      <button class="tab" type="button" data-tab="admin">Admin</button>
+    </div>
+    <form id="loginForm">
+      <input id="loginUsername" autocomplete="username" placeholder="Username" aria-label="Username" required>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+      <button class="mainbtn" type="submit">Log in</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+    <div id="userLinks">
+      <button id="showSignup" class="textbtn" type="button">Create account</button>
+      <button id="forgotPassword" class="textbtn" type="button">Forgot password?</button>
+    </div>
+    <form id="signupForm" class="hide">
+      <input id="signupUsername" placeholder="Username" aria-label="Username" required minlength="3" maxlength="24" autocomplete="username">
+      <input id="signupEmail" type="email" placeholder="Email" aria-label="Email" required autocomplete="email">
+      <input id="signupPassword" type="password" placeholder="Password" aria-label="Password" required minlength="8" autocomplete="new-password">
+      <button class="mainbtn" type="submit">Create account</button>
+      <button id="backLogin" type="button" class="textbtn">Back to login</button>
+      <p id="signupMessage" class="message"></p>
+    </form>
+  </section>
+  <section id="appView" class="hide">
+    <header class="bar"><b>myBluenest</b><button id="logoutBtn" class="smallbtn">Log out</button></header>
+    <section id="userView" class="card">
+      <h2>Search</h2><input id="searchInput" placeholder="Search username">
+      <div id="searchResults"></div>
+      <section id="chatPanel" class="chat hide">
+        <div class="chathead"><button id="closeChat" class="textbtn">Back</button><b id="chatName"></b></div>
+        <div id="messages" class="messages"></div>
+        <form id="sendForm" class="send"><input id="messageInput" placeholder="Message" maxlength="2000" required><button class="mainbtn">Send</button></form>
+      </section>
+    </section>
+    <section id="adminView" class="card hide">
+      <h2>myBluenest</h2>
+      <div class="tablewrap"><table><thead><tr><th>Username</th><th>Email</th><th>Date</th><th></th></tr></thead><tbody id="adminUsers"></tbody></table></div>
+      <p id="adminMessage" class="message"></p>
+    </section>
+  </section>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
